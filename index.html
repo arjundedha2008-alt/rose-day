@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Rose Day cutiee💗</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff4d6d, #ff9a9e);
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 25px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      max-width: 340px;
+      animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: #fff;
+      font-size: 18px;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #fff;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .rose-big {
+      font-size: 65px;
+      margin: 12px 0;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 11px 24px;
+      border: none;
+      border-radius: 30px;
+      background: #ff1e56;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      background: #e6003a;
+    }
+
+    .hidden-msg {
+      display: none;
+      margin-top: 14px;
+      font-size: 15px;
+      color: #fff;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Floating roses */
+    .rose {
+      position: absolute;
+      font-size: 22px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh); }
+      100% { transform: translateY(110vh); }
+    }
+
+    audio { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="https://files.catbox.moe/4l2b7k.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Happy Rose Day  meri kuchiepuchiee bby 💗🫠🌹</h1>
+    <h2>For My Special One my wifeyyy 💕</h2>
+    <div class="rose-big">🌹</div>
+    <p>
+      Ye rose sirf ek phool nahi,<br>
+      ye meri un feelings ka symbol hai 💖<br>
+      jo sirf tumhare liye hai meri bby jiii.
+    </p>
+    <button onclick="showMsg()">Open My Heart 💌</button>
+    <div class="hidden-msg" id="msg">
+      ap meri zindagi ka sabse khoobsurat hissa ho ❤️<br>
+      Aaj Rose Day par sirf itna kehna hai…💗💋<br><br>
+      <b>I Love You  Soo Muchhh CUTIEEEE BBY JIII🥹💗🌹</b>
+    </div>
+  </div>
+
+  <script>
+    function showMsg() {
+      document.getElementById('msg').style.display = 'block';
+    }
+
+    // Create falling roses
+    for (let i = 0; i < 25; i++) {
+      const rose = document.createElement('div');
+      rose.className = 'rose';
+      rose.innerHTML = '🌹';
+      rose.style.left = Math.random() * 100 + 'vw';
+      rose.style.animationDuration = (3 + Math.random() * 5) + 's';
+      rose.style.fontSize = (16 + Math.random() * 20) + 'px';
+      document.body.appendChild(rose);
+    }
+  </script>
+</body>
+</html>
